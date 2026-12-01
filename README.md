@@ -29,7 +29,8 @@ tree-sitter build --wasm -o csharp.wasm
 The module is large (about 7 MB), so a C# file takes a moment (about 0.15 s on a laptop) to set up when it is opened.
 
 A new version of the grammar needs a new `version` in `manifest.toml` and a release (the module is the file the
-installer checks). The query is copied into the manifest with its patterns in the opposite order (TerminalCode takes the first of two patterns on the same text; the grammar's file is written for the last).
+installer checks). The query is copied into the manifest in the order TerminalCode needs (it takes the first of two patterns on the same text; a grammar's file written for the last is reversed).
+This plugin is made by `scripts/make_syntax_plugin.py` of [trcode-plugins](https://github.com/Tim-kieboom/trcode-plugins) from `syntax/csharp.toml`.
 
 ## Licence
 

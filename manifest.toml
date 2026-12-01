@@ -1,6 +1,6 @@
 id = "csharp-syntax"
 name = "C#"
-version = "0.0.1"
+version = "0.0.2"
 abi = "1.12"
 tags = ["syntax", "c#"]
 # A language and nothing else: no module of its own and no pane. The grammar is the file the
@@ -13,9 +13,11 @@ extensions = ["cs", "csx"]
 comment = "//"
 grammar_name = "c_sharp"
 # The query is the grammar's own (queries/highlights.scm of https://github.com/tree-sitter/tree-sitter-c-sharp, v0.24.0 (d4bbe18)).
-# The patterns are in the opposite order of the grammar's file: TerminalCode takes the first of two
-# patterns on the same text, and that file is written for the last (as Neovim and Zed take it).
+# The patterns are in the order TerminalCode needs: it takes the first of two patterns on the same
+# text. A grammar's file written for the last (as Neovim and Zed take it) is reversed.
 highlights = '''
+(invocation_expression function: (identifier) @function)
+
 ;; Method calls
 
 (invocation_expression (member_access_expression name: (identifier) @function))
